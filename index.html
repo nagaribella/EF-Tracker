@@ -363,6 +363,49 @@ button.avatar{border:0;padding:0}
 @keyframes pulse{50%{opacity:.5}}
 .wbody:focus{background-color:transparent}
 .wfoot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
+
+/* ---------- credit control ---------- */
+.lastwk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;align-items:center;background:var(--hero);color:#fff;border:0}
+.lastwk h2{color:#fff;margin:0 0 2px}
+.lastwk p{margin:0;color:#c9c4cf;font-size:14px}
+.lastwk .lwrows{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:8px}
+.lwpill{background:rgba(255,255,255,.08);border-radius:999px;padding:6px 12px;font-size:13px}
+.lwpill b{color:var(--pink)}
+.lastwk .big{font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:1;text-align:right}
+.lastwk .big span{display:block;font-size:12px;font-weight:400;color:#a8a2b0;letter-spacing:0}
+.pool{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.pool{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pbox{border-radius:18px;padding:14px;background:var(--soft);border:2px solid transparent;text-align:left}
+.pbox b{display:block;font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.pbox span{font-size:12px;color:var(--muted)}
+.pbox small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.pbox.pos{background:var(--pink-soft);border-color:var(--pink)}
+.pbox.pos b{color:var(--pink-ink)}
+.pbox.neg{border-color:var(--warn)}
+.pbox.neg b{color:var(--warn)}
+.pbox.zero b{color:var(--good)}
+.ptabs{margin-bottom:14px}
+.pact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px;border-radius:18px;background:var(--soft);margin-bottom:10px}
+.pact p{margin:0 auto 0 0;font-size:14px;flex:1 1 220px}
+.pact p b{color:var(--pink-ink)}
+.pweeks{display:grid}
+.pw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+.pw:last-child{border-bottom:0}
+.pw .wl b{font-weight:600;font-size:14px}
+.pw .wl span{display:block;font-size:12px;color:var(--muted)}
+.pw .wl em{font-style:normal;font-size:11px;font-weight:600;color:var(--on-pink);background:var(--pink);border-radius:999px;padding:1px 8px;margin-left:6px}
+.pw.changed .wl b::after{content:" • edited";color:var(--pink-ink);font-weight:500;font-size:12px}
+.pw.cur{background:var(--pink-soft);border-radius:14px;padding:10px 12px;border-bottom:0;margin-bottom:4px}
+.stepper{display:flex;align-items:center;gap:4px;background:var(--soft);border-radius:999px;padding:4px}
+.pw.cur .stepper{background:var(--card)}
+.stepper button{width:34px;height:34px;border-radius:50%;border:0;background:var(--card);font-size:18px;font-weight:600;line-height:1}
+.stepper button.plus{background:var(--pink);color:#000}
+.stepper button:disabled{opacity:.3;cursor:default}
+.stepper output{min-width:30px;text-align:center;font-weight:700;font-size:16px}
+.psave{position:sticky;bottom:16px;z-index:25;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#000;color:#fff;border-radius:20px;padding:12px 14px 12px 18px;margin-top:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.psave span{margin-right:auto;font-size:13px}
+.psave .btn.ghost{color:#fff;border-color:#3a3640}
+@media (max-width:900px){.psave{bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -383,6 +426,7 @@ button.avatar{border:0;padding:0}
     <div class="logo"><img src="icons/icon-192.png" alt=""><b>My EF Goals<span>Week <span id="sideWk"></span></span></b></div>
     <nav class="snav" aria-label="Main">
       <a href="#dashboard" data-v="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Dashboard</a>
+      <a href="#plan" data-v="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Credit control</a>
       <a href="#log" data-v="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>Log</a>
       <a href="#diary" data-v="diary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 8h6"/></svg>Diary</a>
       <a href="#input" data-v="input" class="cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add class</a>
@@ -422,7 +466,7 @@ button.avatar{border:0;padding:0}
         <section class="card"><h2>Goal vs reality</h2><div id="tickets"></div></section>
         <div class="grid" style="margin-top:18px">
           <div class="card coach" id="coach"></div>
-          <div class="card"><h2>Credits left</h2><div class="tablewrap"><table id="credTable"></table></div><p class="note" id="credNote"></p></div>
+          <div class="card"><h2>Credits left</h2><div class="tablewrap"><table id="credTable"></table></div><p class="note" id="credNote"></p><a class="btn sm" href="#plan" style="display:inline-block;margin-top:14px;text-decoration:none">Open credit control</a></div>
         </div>
       </div>
 
@@ -511,6 +555,30 @@ button.avatar{border:0;padding:0}
       </div>
     </div>
 
+
+    <!-- PLAN / CREDIT CONTROL -->
+    <div id="v-plan" hidden>
+      <div class="dhead">
+        <div><h1>Credit control</h1><p class="sub">Move leftover credits into this week or the weeks ahead.</p></div>
+      </div>
+      <section class="card lastwk" id="pLast"></section>
+      <section class="card" style="margin-top:18px">
+        <h2>Credits to place</h2>
+        <p class="note" style="margin:-6px 0 14px">Credits left minus what’s still planned. Pink means credits nobody has scheduled yet; they’ll expire unless you move them into a week.</p>
+        <div class="pool" id="pPool"></div>
+      </section>
+      <section class="card" style="margin-top:18px">
+        <div class="ptabs chips" id="pTabs" role="tablist"></div>
+        <div class="pact" id="pAct"></div>
+        <div class="pweeks" id="pWeeks"></div>
+      </section>
+      <div class="psave" id="pSave" hidden>
+        <span id="pSaveSum"></span>
+        <button class="btn ghost sm" id="pReset">Undo changes</button>
+        <button class="btn sm" id="pSaveBtn">Save plan</button>
+      </div>
+    </div>
+
     <!-- LOG -->
     <div id="v-log" hidden>
       <h1>Log</h1>
@@ -527,10 +595,10 @@ button.avatar{border:0;padding:0}
 
   <nav class="bbar" aria-label="Main">
     <a href="#dashboard" data-v="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Dashboard</a>
-    <a href="#log" data-v="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>Log</a>
+    <a href="#plan" data-v="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Plan</a>
     <a href="#input" data-v="input" class="plus" aria-label="Add class"><span class="btn-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></a>
+    <a href="#log" data-v="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>Log</a>
     <a href="#diary" data-v="diary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 8h6"/></svg>Diary</a>
-    <a href="#write" data-v="write" data-today><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Today</a>
   </nav>
 </div>
 <div class="busy" id="busy" hidden></div>
@@ -687,13 +755,10 @@ function enter(p){
 
 // ---------- routing ----------
 let view="dashboard";
-const VIEWS=["input","dashboard","log","diary","write"];
+const VIEWS=["input","dashboard","log","diary","write","plan"];
 function markNav(){
-  const todayPage=view==="write" && (wantDate||TODAY)===TODAY;
   document.querySelectorAll("[data-v]").forEach(a=>{
-    const v=a.dataset.v, inBar=!!a.closest(".bbar");
-    let on=v===view;
-    if(view==="write") on = v==="write" ? todayPage : (v==="diary" && (!inBar || !todayPage));
+    const v=a.dataset.v, on=v===view||(view==="write"&&v==="diary");
     a.setAttribute("aria-current",on?"page":"false");
   });
 }
@@ -702,6 +767,7 @@ function route(){
   const prev=view;
   view=VIEWS.includes(h)?h:"dashboard";
   if(prev==="write" && view!=="write") flushWrite();
+  if(prev==="plan" && view!=="plan" && planDirty() && !confirm("You have unsaved goal changes. Leave without saving?")){ location.hash="#plan"; view="plan"; return; }
   VIEWS.forEach(v=>$("v-"+v).hidden=v!==view);
   markNav();
   render(); window.scrollTo(0,0);
@@ -760,7 +826,7 @@ function renderDashboard(){
       const roll=need.reduce((a,x)=>a+x.n,0);
       coach.innerHTML='<h2>Today’s plan</h2><p>Spread what’s left over the '+plural(daysLeft,"day")+' remaining.</p><div class="plan">'+
         need.map(x=>'<span class="pill">'+Math.ceil(x.n/daysLeft)+' '+x.k+'</span>').join("")+'</div>'+
-        (weeksLeft?'<p class="foot">Miss it and '+plural(roll,"credit")+' roll into the next '+weeksLeft+' weeks, about '+(roll/weeksLeft).toFixed(1)+' extra a week.</p>':'<p class="foot">This is your last week. Unused credits expire on '+fmtY(pd(END))+'.</p>');
+        (weeksLeft?'<p class="foot">Miss it and '+plural(roll,"credit")+' become unplanned. Move them in <a href="#plan" style="color:inherit;font-weight:600">Credit control</a>.</p>':'<p class="foot">This is your last week. Unused credits expire on '+fmtY(pd(END))+'.</p>');
     }
   } else if(!isPast){
     coach.innerHTML='<h2>Plan ahead</h2><p>'+gT+' classes planned this week. Book F2F and Group Class early; those slots fill first.</p><div class="plan">'+CK.filter(k=>g[k]).map(k=>'<span class="pill dim">'+g[k]+' '+k+'</span>').join("")+'</div>';
@@ -778,7 +844,7 @@ function renderDashboard(){
   });
   $("credTable").innerHTML=t;
   $("credNote").textContent = warn
-    ? "Unplanned credits aren’t in any weekly goal yet. Add them to a week in the APP_PLAN sheet so they don’t expire."
+    ? "Unplanned credits aren’t in any weekly goal yet, so they’ll expire. Move them into a week in Credit control."
     : "Every credit left is inside a weekly goal. Stay on plan and you finish at zero.";
 
   let maxG=1; WEEKS.forEach(k=>{maxG=Math.max(maxG,sum(goals(k)),sum(reality(k)));});
@@ -1267,8 +1333,95 @@ $("wDelete").onclick=async()=>{
   catch(err){ if(!/^AUTH/.test(err.message)) toast("Not deleted: "+err.message); }
 };
 
+
+// =================== CREDIT CONTROL ===================
+let draftPlan={}, pProg=CK[1];
+const planDirty=()=>Object.keys(draftPlan).length>0;
+const goalsD=key=>draftPlan[key]||goals(key);
+function editableWeeks(){ return curIdx<0? [] : WEEKS.slice(curIdx); }
+function poolOf(k){
+  // credits left minus what is still planned (current week counts only what's not done yet)
+  const cl=creditsLeft(); let planned=0;
+  editableWeeks().forEach(w=>{ const g=goalsD(w)[k]; planned+= w===curKey? Math.max(0,g-reality(w)[k]) : g; });
+  return cl[k]-planned;
+}
+function setGoal(w,k,v){
+  const base=goals(w), cur=Object.assign({},goalsD(w)); cur[k]=Math.max(0,Math.min(99,v));
+  if(CK.every(x=>cur[x]===base[x])) delete draftPlan[w]; else draftPlan[w]=cur;
+}
+function spread(k,n,weeks){
+  // n>0 adds evenly (earliest weeks get the remainder); n<0 trims from the latest weeks
+  if(!weeks.length||!n) return;
+  if(n>0){ const b=Math.floor(n/weeks.length), r=n%weeks.length; weeks.forEach((w,i)=>setGoal(w,k,goalsD(w)[k]+b+(i<r?1:0))); }
+  else{ let left=-n; for(let i=weeks.length-1;i>=0&&left>0;i--){ const w=weeks[i], g=goalsD(w)[k], min=w===curKey?reality(w)[k]:0, cut=Math.min(left,Math.max(0,g-min)); if(cut){ setGoal(w,k,g-cut); left-=cut; } } }
+}
+function renderPlan(){
+  if(!ready()) return;
+  // last week
+  const L=$("pLast");
+  if(curIdx>0){
+    const lk=WEEKS[curIdx-1], {s,e}=weekRange(lk), g=goals(lk), r=reality(lk);
+    const short=CK.map(k=>({k,n:Math.max(0,g[k]-r[k])})).filter(x=>x.n);
+    const tot=short.reduce((a,x)=>a+x.n,0);
+    L.innerHTML='<div><span class="eyebrow">Last week</span><h2>Week '+lk.split(" - ")[0]+', '+fmt(s)+'–'+fmt(e)+'</h2><p>'+sum(r)+' of '+sum(g)+' classes done. '+(tot?"These leftovers are now in the pool below.":"No leftovers, nice work.")+'</p></div>'+
+      '<div class="big">'+tot+'<span>left over</span></div>'+
+      (short.length?'<div class="lwrows">'+short.map(x=>'<span class="lwpill"><b>'+x.n+'</b> '+x.k+'</span>').join("")+'</div>':'');
+    L.hidden=false;
+  } else L.hidden=true;
+  if(curIdx<0){ $("pPool").innerHTML=""; $("pTabs").innerHTML=""; $("pAct").innerHTML='<p>Your EF period has ended, so there are no weeks left to plan.</p>'; $("pWeeks").innerHTML=""; $("pSave").hidden=true; return; }
+
+  // pool
+  $("pPool").innerHTML=CK.map(k=>{ const n=poolOf(k); const c=n>0?"pos":(n<0?"neg":"zero");
+    return '<button class="pbox '+c+'" data-k="'+k+'"><b>'+(n>0?"+"+n:n)+'</b><span>'+k+'</span><small>'+(n>0?"to place":n<0?"over-planned":"all placed")+'</small></button>'; }).join("");
+  $("pPool").querySelectorAll(".pbox").forEach(b=>b.onclick=()=>{pProg=b.dataset.k;renderPlan();});
+
+  // tabs
+  $("pTabs").innerHTML=CK.map(k=>'<button class="chip'+(CATS.find(c=>c.k===k).g==="Online"?" pk":"")+'" role="tab" aria-pressed="'+(k===pProg)+'" data-k="'+k+'">'+k+'</button>').join("");
+  $("pTabs").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{pProg=b.dataset.k;renderPlan();});
+
+  // quick actions for the chosen program
+  const k=pProg, n=poolOf(k), wks=editableWeeks(), next4=wks.slice(0,4);
+  let act;
+  if(n>0) act='<p><b>'+plural(n,"credit")+'</b> of '+k+' to place.</p>'+
+    '<button class="chip pk" aria-pressed="true" data-a="now">Add all to this week</button>'+
+    (wks.length>1?'<button class="chip" data-a="next4">Spread over next '+next4.length+' weeks</button><button class="chip" data-a="all">Spread over all '+wks.length+' weeks</button>':'');
+  else if(n<0) act='<p>'+k+' is planned <b>'+plural(-n,"credit")+' more</b> than you have.</p><button class="chip pk" aria-pressed="true" data-a="trim">Trim from the last weeks</button>';
+  else act='<p>Every '+k+' credit is placed. Use + and − to shift classes between weeks; the total stays balanced only if you add and remove the same amount.</p>';
+  $("pAct").innerHTML=act;
+  $("pAct").querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{
+    const a=b.dataset.a;
+    if(a==="now") spread(k,n,[curKey]); else if(a==="next4") spread(k,n,next4); else if(a==="all") spread(k,n,wks); else if(a==="trim") spread(k,n,wks);
+    renderPlan();
+  });
+
+  // week rows
+  $("pWeeks").innerHTML=wks.map(w=>{
+    const {s,e}=weekRange(w), g=goalsD(w)[k], cur=w===curKey, done=reality(w)[k];
+    return '<div class="pw'+(cur?" cur":"")+(draftPlan[w]&&draftPlan[w][k]!==goals(w)[k]?" changed":"")+'"><div class="wl"><b>Week '+w.split(" - ")[0]+(cur?'<em>This week</em>':'')+'</b><span>'+fmt(s)+'–'+fmt(e)+(cur?', '+done+' done':'')+'</span></div>'+
+      '<div class="stepper"><button class="minus" data-w="'+w+'" aria-label="Fewer '+k+' in week '+w+'"'+(g<=0?" disabled":"")+'>−</button><output>'+g+'</output><button class="plus" data-w="'+w+'" aria-label="More '+k+' in week '+w+'">+</button></div></div>';
+  }).join("");
+  $("pWeeks").querySelectorAll(".stepper button").forEach(b=>b.onclick=()=>{ const w=b.dataset.w; setGoal(w,k,goalsD(w)[k]+(b.classList.contains("plus")?1:-1)); renderPlan(); });
+
+  // save bar
+  const ch=Object.keys(draftPlan).length;
+  $("pSave").hidden=!ch;
+  $("pSaveSum").textContent=plural(ch,"week")+" changed";
+}
+$("pReset").onclick=()=>{ draftPlan={}; renderPlan(); };
+$("pSaveBtn").onclick=async ev=>{
+  const btn=ev.currentTarget, rows=Object.keys(draftPlan).map(w=>[w].concat(CK.map(k=>draftPlan[w][k])));
+  btn.disabled=true; btn.textContent="Saving…";
+  try{
+    await api("planSave",{rows});
+    rows.forEach(r=>{ PLAN[r[0]]={}; CK.forEach((k,i)=>PLAN[r[0]][k]=r[i+1]); });
+    draftPlan={}; toast("Plan saved to your sheet."); renderPlan();
+  }catch(err){ if(!/^AUTH/.test(err.message)) toast("Not saved: "+err.message); }
+  finally{ btn.disabled=false; btn.textContent="Save plan"; }
+};
+window.addEventListener("beforeunload",e=>{ if(planDirty()){ e.preventDefault(); e.returnValue=""; } });
+
 let tt; function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2800);}
-function render(){ if(view==="dashboard") renderDashboard(); if(view==="input") updInput(); if(view==="log") renderLog(); if(view==="diary") renderDiary(); if(view==="write") renderWrite(); }
+function render(){ if(view==="dashboard") renderDashboard(); if(view==="input") updInput(); if(view==="log") renderLog(); if(view==="diary") renderDiary(); if(view==="write") renderWrite(); if(view==="plan") renderPlan(); }
 
 // refresh when the app comes back to the foreground (e.g. reopened from the home screen)
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden && idToken && savedToken()) refresh(); });
